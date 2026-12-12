@@ -16,14 +16,26 @@ android {
         versionName = "1.0.0"
     }
 
+    // Release signing comes from environment variables (set by CI from repository secrets).
+    // Without them, release builds fall back to the debug key so anyone can build locally.
+    val releaseKeystore: String? = System.getenv("SIDEKICK_KEYSTORE")
+    signingConfigs {
+        create("release") {
+            if (releaseKeystore != null) {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("SIDEKICK_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("SIDEKICK_KEY_ALIAS")
+                keyPassword = System.getenv("SIDEKICK_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            // Signed with the debug key so a release APK installs without extra setup.
-            // Replace with a real signing config before publishing.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (releaseKeystore != null) "release" else "debug")
         }
     }
 
