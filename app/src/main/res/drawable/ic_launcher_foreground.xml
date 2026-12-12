@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Domino mask, centred in the 66dp safe zone of a 108dp adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="53"
+        android:scaleX="1.2"
+        android:scaleY="1.2">
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M30,48 C30,41 36,38 43,40.5 L54,44.5 L65,40.5 C72,38 78,41 78,48 C78,58 73,66 66,66 C61,66 57.5,63 54,58.5 C50.5,63 47,66 42,66 C35,66 30,58 30,48 Z M36.5,52 a6,4.2 0 1,0 12,0 a6,4.2 0 1,0 -12,0 Z M59.5,52 a6,4.2 0 1,0 12,0 a6,4.2 0 1,0 -12,0 Z" />
+    </group>
+</vector>

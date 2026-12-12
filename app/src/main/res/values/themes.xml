@@ -1,0 +1,4 @@
+<resources>
+    <!-- Window theme only; the UI itself is themed in Compose (ui/Theme.kt). -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar" />
+</resources>
