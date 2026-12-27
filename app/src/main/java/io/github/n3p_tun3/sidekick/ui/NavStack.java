@@ -52,6 +52,13 @@ public final class NavStack extends FrameLayout {
         settle(1, Motion.ms(300));
     }
 
+    /** Puts a page on top without the slide. */
+    public void jump(Screen s) {
+        current().view().setVisibility(GONE);
+        stack.add(s);
+        addView(s.view(), new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+    }
+
     public boolean pop() {
         if (moving) return true;
         if (stack.size() < 2) return false;

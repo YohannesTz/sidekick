@@ -1,6 +1,5 @@
 package io.github.n3p_tun3.sidekick.ui;
 
-import android.content.res.ColorStateList;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -9,6 +8,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import io.github.n3p_tun3.sidekick.Apps;
+import io.github.n3p_tun3.sidekick.Guard;
 import io.github.n3p_tun3.sidekick.GuardState;
 import io.github.n3p_tun3.sidekick.InstalledApp;
 import io.github.n3p_tun3.sidekick.MainActivity;
@@ -24,6 +24,7 @@ import java.util.Locale;
 import java.util.Set;
 
 public final class HomeScreen extends Page {
+    private DayNightDrawable dayNight;
     private StatusCell status;
     private LinearLayout tips, apps;
     private ImageView add;
@@ -35,12 +36,20 @@ public final class HomeScreen extends Page {
     @Override
     View create() {
         View all = super.create();
+        ImageView theme = bar.action(0, act.getString(Ui.dark ? R.string.theme_to_light : R.string.theme_to_dark),
+                v -> act.changeTheme(Ui.dark ? Guard.THEME_LIGHT : Guard.THEME_DARK, v));
+        theme.setImageDrawable(dayNight = new DayNightDrawable(Theme.getColor(Theme.key_actionBarDefaultIcon), Ui.dark));
         bar.action(R.drawable.ic_settings, act.getString(R.string.settings), v -> act.push(new SettingsScreen(act)));
         add = Ui.icon(act, R.drawable.ic_add, Theme.getColor(Theme.key_chats_actionIcon), act.getString(R.string.add_app), v -> act.push(new PickerScreen(act)));
         add.setBackground(Theme.createSimpleSelectorCircleDrawable(Ui.dp(56), Theme.getColor(Theme.key_chats_actionBackground), Theme.getColor(Theme.key_chats_actionPressedBackground)));
         add.setElevation(Ui.dp(4));
         frame.addView(add, new FrameLayout.LayoutParams(Ui.dp(56), Ui.dp(56), Gravity.END | Gravity.BOTTOM));
         return all;
+    }
+
+    public void turnDayNight() {
+        dayNight.showNight(!Ui.dark);
+        dayNight.animateTo(Ui.dark);
     }
 
     @Override
@@ -133,23 +142,8 @@ public final class HomeScreen extends Page {
 
     private void options(InstalledApp app, boolean installed) {
         Sheet sheet = new Sheet(act, app.label());
-        if (installed) option(sheet, R.string.add_to_home, R.drawable.ic_add, Ui.text, () -> Apps.pinShortcut(act, app));
-        option(sheet, R.string.remove, R.drawable.ic_delete, Ui.red, () -> Apps.unprotect(act, app.pkg()));
+        if (installed) sheet.option(R.string.add_to_home, R.drawable.ic_add, Ui.text, v -> Apps.pinShortcut(act, app));
+        sheet.option(R.string.remove, R.drawable.ic_delete, Ui.red, v -> Apps.unprotect(act, app.pkg()));
         sheet.show();
-    }
-
-    private void option(Sheet sheet, int name, int icon, int color, Runnable work) {
-        TextView t = Ui.label(act, act.getString(name), 16, color, null);
-        t.setGravity(Gravity.CENTER_VERTICAL);
-        t.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0, 0, 0);
-        t.setCompoundDrawableTintList(ColorStateList.valueOf(color));
-        t.setCompoundDrawablePadding(Ui.dp(20));
-        t.setBackground(Ui.ripple(null, 12));
-        t.setPadding(Ui.dp(4), 0, Ui.dp(4), 0);
-        t.setOnClickListener(v -> {
-            sheet.dismiss();
-            work.run();
-        });
-        sheet.content.addView(t, Ui.fill(52, 0, 0, 0, 0));
     }
 }

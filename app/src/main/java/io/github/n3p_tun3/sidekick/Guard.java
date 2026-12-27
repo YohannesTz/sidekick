@@ -30,6 +30,7 @@ public final class Guard {
     private static final String KEY_TOGGLE_ADB = "toggle_adb";
     private static final String KEY_SETUP_DONE = "setup_done";
     private static final String KEY_PAUSE = "pause_services";
+    private static final String KEY_THEME = "theme";
     private static final String KEY_SERVICES_SEEN = "services_seen";
     private static final String KEY_HIDDEN = "hidden";
     private static final String KEY_HIDDEN_FOR = "hidden_for";
@@ -44,6 +45,8 @@ public final class Guard {
     static final Uri[] WATCHED = {
             Settings.Global.getUriFor(DEV), Settings.Global.getUriFor(ADB), Settings.Secure.getUriFor(SERVICES)
     };
+
+    public static final int THEME_SYSTEM = 0, THEME_LIGHT = 1, THEME_DARK = 2;
 
     static SharedPreferences prefs(Context c) {
         return c.getApplicationContext().getSharedPreferences("guard", Context.MODE_PRIVATE);
@@ -70,6 +73,9 @@ public final class Guard {
 
     public static boolean setupDone(Context c) { return prefs(c).getBoolean(KEY_SETUP_DONE, false); }
     public static void setSetupDone(Context c, boolean done) { prefs(c).edit().putBoolean(KEY_SETUP_DONE, done).apply(); }
+
+    public static int theme(Context c) { return prefs(c).getInt(KEY_THEME, THEME_SYSTEM); }
+    static void setTheme(Context c, int theme) { prefs(c).edit().putInt(KEY_THEME, theme).apply(); }
 
     public static void setServicesSeen(Context c) { prefs(c).edit().putBoolean(KEY_SERVICES_SEEN, true).apply(); }
 

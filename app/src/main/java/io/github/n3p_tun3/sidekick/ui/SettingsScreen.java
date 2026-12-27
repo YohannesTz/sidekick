@@ -12,11 +12,12 @@ import io.github.n3p_tun3.sidekick.R;
 import org.telegram.ui.Cells.TextInfoPrivacyCell;
 import org.telegram.ui.Cells.TextSettingsCell;
 
-final class SettingsScreen extends Page {
+public final class SettingsScreen extends Page {
+    private static final int[] THEMES = {R.string.theme_system, R.string.theme_light, R.string.theme_dark};
     private TextSettingsCell services, auto;
     private TextInfoPrivacyCell autoInfo;
 
-    SettingsScreen(MainActivity act) { super(act, R.string.settings, true); }
+    public SettingsScreen(MainActivity act) { super(act, R.string.settings, true); }
 
     @Override
     void fill() {
@@ -32,9 +33,19 @@ final class SettingsScreen extends Page {
         cell(R.string.settings_tile_title, canAdd ? act.getString(R.string.settings_tile_add) : "", false, canAdd ? v -> Apps.requestTile(act) : null);
         info(act.getString(canAdd ? R.string.settings_tile_body : R.string.settings_tile_manual));
 
+        cell(R.string.theme, act.getString(THEMES[Guard.theme(act)]), true, v -> chooseTheme());
         cell(R.string.settings_setup, "", true, v -> act.showSetup());
         cell(R.string.settings_source, "", false, v -> Apps.openUrl(act, act.getString(R.string.source_url)));
         info(act.getString(R.string.settings_about, version()));
+    }
+
+    private void chooseTheme() {
+        Sheet sheet = new Sheet(act, act.getString(R.string.theme));
+        for (int i = 0; i < THEMES.length; i++) {
+            int theme = i;
+            sheet.option(THEMES[i], 0, i == Guard.theme(act) ? Ui.accent : Ui.text, v -> act.changeTheme(theme, v));
+        }
+        sheet.show();
     }
 
     private String version() {

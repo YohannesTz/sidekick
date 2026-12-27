@@ -3,6 +3,7 @@ package io.github.n3p_tun3.sidekick.ui;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
+import android.content.res.ColorStateList;
 import android.graphics.drawable.GradientDrawable;
 import android.view.Gravity;
 import android.view.MotionEvent;
@@ -13,6 +14,7 @@ import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.TextView;
 
 import io.github.n3p_tun3.sidekick.MainActivity;
 
@@ -54,6 +56,21 @@ public final class Sheet extends FrameLayout {
         addView(panel, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.BOTTOM));
         setOnClickListener(v -> dismiss());
         insets();
+    }
+
+    void option(int name, int icon, int color, OnClickListener work) {
+        TextView t = Ui.label(act, act.getString(name), 16, color, null);
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0, 0, 0);
+        t.setCompoundDrawableTintList(ColorStateList.valueOf(color));
+        t.setCompoundDrawablePadding(Ui.dp(20));
+        t.setBackground(Ui.ripple(null, 12));
+        t.setPadding(Ui.dp(4), 0, Ui.dp(4), 0);
+        t.setOnClickListener(v -> {
+            dismiss();
+            work.onClick(v);
+        });
+        content.addView(t, Ui.fill(52, 0, 0, 0, 0));
     }
 
     public void insets() {

@@ -76,6 +76,12 @@
     <!-- Settings -->
     <string name="settings_while_open">While a protected app is open</string>
     <string name="settings_services_info">Choose services to pause for apps that treat them as a threat.</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">Same as phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_to_light">Switch to light theme</string>
+    <string name="theme_to_dark">Switch to dark theme</string>
     <string name="settings_about">Sidekick %1$s</string>
     <string name="settings_usb_title">Also turn off USB debugging</string>
     <string name="settings_usb_body">Some apps check this too. Your adb connection drops while a protected app is open.</string>

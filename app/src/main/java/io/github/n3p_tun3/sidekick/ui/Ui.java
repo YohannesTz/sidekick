@@ -18,6 +18,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import io.github.n3p_tun3.sidekick.Guard;
+
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.ui.ActionBar.Theme;
 
@@ -33,7 +35,8 @@ public final class Ui {
     public static int top, navBottom, ime;
 
     public static void applyTheme(Context c) {
-        dark = (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+        int theme = Guard.theme(c);
+        dark = theme == Guard.THEME_DARK || theme == Guard.THEME_SYSTEM && (c.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         Theme.apply(dark);
         bg = Theme.getColor(Theme.key_windowBackgroundGray);
         surface = Theme.getColor(Theme.key_windowBackgroundWhite);
