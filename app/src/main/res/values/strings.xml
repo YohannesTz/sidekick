@@ -6,18 +6,21 @@
     <string name="copy">Copy</string>
     <string name="copied">Copied</string>
     <string name="back">Back</string>
-    <string name="more_options">More options</string>
-    <string name="optional">Optional</string>
     <string name="allow">Allow</string>
+    <string name="choose">Choose</string>
+    <string name="none">None</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="close_search">Close search</string>
 
     <!-- Setup -->
     <string name="setup_title">Set up Sidekick</string>
-    <string name="setup_intro">Sidekick turns developer options off before opening apps that refuse to run with them on, then turns them back on when you leave.</string>
-    <string name="setup_step1_title">Let Sidekick change developer options</string>
+    <string name="setup_intro">Some apps refuse to open while developer options or an accessibility service is on. Sidekick turns those off before opening them, and back on when you leave.</string>
+    <string name="setup_step1_title">Let Sidekick change these settings</string>
     <string name="setup_step1_body">Android only allows this after a one-time grant from a computer. Connect your phone with USB debugging on, then run:</string>
     <string name="setup_step1_waiting">Waiting for the command to run…</string>
     <string name="setup_step1_done">Permission granted</string>
-    <string name="setup_step2_title">Turn them back on automatically</string>
+    <string name="setup_step2_title">Turn them back on automatically (optional)</string>
     <string name="setup_step2_body">With usage access, Sidekick notices when you leave a protected app. It only uses it to see which app is in front. Without it, use the button in Sidekick\'s notification.</string>
     <string name="setup_step2_button">Allow usage access</string>
     <string name="setup_step2_adb">Or run this from your computer:</string>
@@ -31,13 +34,12 @@
     <string name="status_hidden_for">Off while %1$s is open</string>
     <string name="status_usb_on">USB debugging on</string>
     <string name="status_usb_off">USB debugging off</string>
-    <string name="status_switch">Developer options</string>
     <string name="usage_banner">Allow usage access so developer options come back on when you leave a protected app.</string>
     <string name="apps_header">Protected apps</string>
     <string name="apps_empty_title">No protected apps yet</string>
-    <string name="apps_empty_body">Add the apps that refuse to run while developer options are on. Open them from here or from a home screen shortcut, and Sidekick turns developer options off first.</string>
+    <string name="apps_empty_body">Add the apps that refuse to run on your phone the way you have it set up.</string>
     <string name="add_app">Add app</string>
-    <string name="app_item_hint">Tap to open with developer options off</string>
+    <string name="app_item_hint">Tap to open safely</string>
     <string name="app_not_installed">Not installed</string>
     <string name="add_to_home">Add to home screen</string>
     <string name="remove">Remove</string>
@@ -45,23 +47,46 @@
     <string name="shortcut_unsupported">Your home screen doesn\'t support shortcuts</string>
     <string name="shortcut_removed">Removed from Sidekick</string>
 
+    <string name="options_for">Options for %1$s</string>
+    <string name="apps_info">Open them from here or from a home screen shortcut. Sidekick turns off what they object to first, and turns it back on when you leave.</string>
+    <string name="services_banner">An accessibility service is on. Some banking apps refuse to open next to one, but Sidekick can pause it.</string>
+
+    <!-- Accessibility services -->
+    <string name="services_title">Accessibility services</string>
+    <string name="services_header">Pause while a protected app is open</string>
+    <string name="service_on">On</string>
+    <string name="service_off">Off</string>
+    <string name="services_info">A paused service stops working until you leave the protected app, then Sidekick turns it back on. Services that came with your phone, like TalkBack, are never paused and aren\'t listed.</string>
+    <string name="services_none">None of the apps you installed has an accessibility service.</string>
+
+    <!-- Launching and notification -->
+    <string name="launch_missing">That app is no longer installed</string>
+    <string name="launch_no_permission">Sidekick needs one more setup step. Open Sidekick to finish it.</string>
+    <string name="notification_channel">Protected app open</string>
+    <string name="notification_title">Ready for %1$s</string>
+    <string name="notification_auto">Your settings come back when you leave %1$s.</string>
+    <string name="notification_manual">Tap “Turn back on” when you\'re done with %1$s.</string>
+    <string name="notification_restore">Turn back on</string>
+
     <!-- App picker -->
     <string name="pick_title">Choose an app</string>
     <string name="search_apps">Search apps</string>
     <string name="no_matches">No apps match</string>
 
     <!-- Settings -->
+    <string name="settings_while_open">While a protected app is open</string>
+    <string name="settings_services_info">Choose services to pause for apps that treat them as a threat.</string>
+    <string name="settings_about">Sidekick %1$s</string>
     <string name="settings_usb_title">Also turn off USB debugging</string>
     <string name="settings_usb_body">Some apps check this too. Your adb connection drops while a protected app is open.</string>
     <string name="settings_auto_title">Turn back on automatically</string>
-    <string name="settings_auto_on">On. Sidekick uses usage access to notice when you leave.</string>
-    <string name="settings_auto_off">Off. Allow usage access, or use the button in Sidekick\'s notification.</string>
+    <string name="settings_auto_on">Sidekick uses usage access to notice when you leave the app.</string>
+    <string name="settings_auto_off">Allow usage access, or use the button in Sidekick\'s notification.</string>
     <string name="settings_tile_title">Quick Settings tile</string>
     <string name="settings_tile_body">A one-tap switch for developer options in your Quick Settings panel.</string>
     <string name="settings_tile_manual">Edit your Quick Settings panel and drag in “Dev options”.</string>
     <string name="settings_tile_add">Add tile</string>
     <string name="settings_setup">Show setup again</string>
-    <string name="settings_version">Version %1$s</string>
     <string name="settings_source">Source code</string>
     <string name="source_url">https://github.com/n3p-tun3/sidekick</string>
 </resources>
